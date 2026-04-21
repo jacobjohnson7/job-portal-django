@@ -1,0 +1,115 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Apply Job</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f4f6f9;
+            font-family: 'Segoe UI';
+        }
+
+        .container-box {
+            max-width: 900px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .profile-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .job-box {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .btn-apply {
+            background: #1a73e8;
+            color: white;
+            border-radius: 25px;
+            padding: 10px 25px;
+            font-weight: bold;
+        }
+
+        .btn-apply:hover {
+            background: #1557b0;
+        }
+
+        .section-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container-box">
+
+    <h2 class="mb-4 text-center">Apply for Job</h2>
+
+    <!-- ✅ FORM STARTS HERE (TOP ACTION ADDED) -->
+    <form method="POST" action="{% url 'applyjob' job.id %}" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <!-- JOB DETAILS -->
+        <div class="job-box">
+            <h4>{{ job.title }}</h4>
+            <p><strong>Company:</strong> {{ job.company }}</p>
+            <p><strong>Location:</strong> {{ job.location }}</p>
+            <p><strong>Salary:</strong> ₹ {{ job.salary }}</p>
+            <p><strong>Description:</strong> {{ job.description }}</p>
+        </div>
+
+        <!-- USER PROFILE -->
+        <div class="d-flex align-items-center mb-4">
+            {% if user.image %}
+                <img src="{{ user.image.url }}" class="profile-img me-3">
+            {% else %}
+                <img src="{% static 'images/default.png' %}" class="profile-img me-3">
+            {% endif %}
+
+            <div>
+                <h5>{{ user.name }}</h5>
+                <p class="mb-0">{{ user.email }}</p>
+                <small>{{ user.location }}</small>
+            </div>
+        </div>
+
+        <!-- COVER LETTER -->
+        <div class="mb-3">
+            <label class="section-title">Cover Letter</label>
+            <textarea name="cover_letter" class="form-control" rows="4"
+                placeholder="Write why you are suitable for this job..."></textarea>
+        </div>
+
+        <!-- RESUME -->
+        <div class="mb-3">
+            <label class="section-title">Upload Resume</label>
+            <input type="file" name="resume" class="form-control">
+        </div>
+
+        <!-- SUBMIT -->
+        <button type="submit" class="btn btn-apply w-100">
+            🚀 Apply Now
+        </button>
+
+    </form>
+    <!-- ✅ FORM ENDS -->
+
+</div>
+
+</body>
+</html>
