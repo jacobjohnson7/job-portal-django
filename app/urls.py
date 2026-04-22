@@ -18,4 +18,10 @@ urlpatterns=[
     path('employe/logout/', views.employelogout, name='employelogout'),
     path('employeprofile/', views.employeprofile, name='employeprofile'),
     path('applyjob/<int:id>/', views.applyjob, name='applyjob'),
+
+
+    path('adminlogin/', views.adminlogin, name='adminlogin'),
+    path('admindashboard/', views.admindashboard, name='admindashboard'),
+    path('approvejob/<int:id>/', views.approvejob, name='approvejob'),
+    path('adminlogout/', views.adminlogout, name='adminlogout'),
 ]

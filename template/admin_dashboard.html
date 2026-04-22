@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI';
+            background: #f4f6f9;
+        }
+
+        .container {
+            width: 90%;
+            margin: 40px auto;
+        }
+
+        .job-card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+        }
+
+        .approve-btn {
+            background: green;
+            color: white;
+            padding: 6px 15px;
+            border: none;
+            border-radius: 5px;
+        }
+
+        .approved {
+            color: green;
+            font-weight: bold;
+        }
+
+        .logout {
+            float: right;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Admin Dashboard</h2>
+
+    <a href="{% url 'adminlogout' %}" class="logout">Logout</a>
+
+    {% for job in jobs %}
+    <div class="job-card">
+
+        <h4>{{ job.title }}</h4>
+        <p>{{ job.company }} | {{ job.location }}</p>
+        <p>₹ {{ job.salary }}</p>
+
+        {% if job.is_approved %}
+            <span class="approved">Approved ✓</span>
+        {% else %}
+            <a href="{% url 'approvejob' job.id %}">
+                <button class="approve-btn">Approve</button>
+            </a>
+        {% endif %}
+
+    </div>
+    {% endfor %}
+
+</div>
+
+</body>
+</html>

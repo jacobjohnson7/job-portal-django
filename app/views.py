@@ -8,7 +8,11 @@ from app.models import employer,Job,employe,Application
 
 
 def home(request):
-    return render(request, 'home.html')
+    jobs = Job.objects.filter(is_approved=True)
+
+    return render(request, 'home.html', {
+        'jobs': jobs
+    })
 
 
 
@@ -308,3 +312,47 @@ def applyjob(request, id):
         'job': job,
         'already_applied': already_applied
     })
+
+
+
+
+def adminlogin(request):
+    if request.method == 'POST':
+        username = request.POST.get('username')
+        password = request.POST.get('password')
+
+        
+        if username == "admin" and password == "admin123":
+            request.session['admin'] = True
+            return redirect('admindashboard')
+        else:
+            messages.error(request, "Invalid credentials")
+
+    return render(request, 'adminlogin.html')
+
+
+def admindashboard(request):
+    if not request.session.get('admin'):
+        return redirect('adminlogin')
+
+    jobs = Job.objects.all().order_by('-id')
+
+    return render(request, 'admin_dashboard.html', {
+        'jobs': jobs
+    })
+
+
+def approvejob(request, id):
+    if not request.session.get('admin'):
+        return redirect('adminlogin')
+
+    job = Job.objects.get(id=id)
+    job.is_approved = True
+    job.save()
+
+    return redirect('admindashboard')
+
+
+def adminlogout(request):
+    request.session.flush()
+    return redirect('home')
